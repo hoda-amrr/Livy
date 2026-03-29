@@ -1,0 +1,13 @@
+appId: com.ginalivy.stg
+---
+- assertVisible: Home
+- scrollUntilVisible:
+    element:
+      text: AM Snack
+- tapOn: AM Snack
+- assertVisible: AM Snack
+- tapOn: Fruit
+- tapOn: Save
+- runScript: ../../../scripts/get_time.js
+- assertVisible:
+    text: ".*${output.currentTime}.*"

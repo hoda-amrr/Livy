@@ -1,0 +1,31 @@
+appId: com.ginalivy.stg
+tags:
+  - Add body movement from 'progress' screen
+env:
+  activity_type: "Other"
+  activity_index: "2"
+  activity_duration: "45"
+  activity_title: "Ski"
+---
+- tapOn:
+    text: Add Activity
+    index: 1
+- assertVisible: "Body Movement"
+- tapOn:
+    text: "${activity_type}"
+    index: ${activity_index}
+- scrollUntilVisible:
+    element:
+      text: Enter custom activity
+- tapOn: Enter custom activity
+- inputText: ${activity_title}
+- scrollUntilVisible:
+    element:
+      text: Enter duration…
+- tapOn: Enter duration…
+- eraseText: 100
+- inputText: "${activity_duration}"
+- tapOn: "Save"
+- runScript: ../../../scripts/get_time.js
+- assertVisible: "${activity_type}"
+- assertVisible: "${activity_duration} MINS | ${output.currentTime}"

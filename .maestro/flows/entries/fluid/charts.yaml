@@ -1,0 +1,8 @@
+appId: com.ginalivy.stg
+---
+- launchApp
+- tapOn: Charts
+- assertVisible: Fluids' Insights
+- swipe:
+    direction: LEFT
+    duration: 150

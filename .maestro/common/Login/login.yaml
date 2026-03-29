@@ -1,0 +1,27 @@
+appId: com.ginalivy.stg
+name: "Login with valid data"
+tags:
+  - smoke
+env:
+  email: "hoda.amr+13@trianglz.com"
+  password: "Livy*123"
+---
+- launchApp
+- runFlow:
+    file: ../../common/Onboarding/onboarding_full_navigation.yaml
+    # when:
+    #   visible: "Login"
+    # commands:
+    #   - tapOn: "Login"
+- tapOn: "Login"
+- tapOn: "Enter email..."
+- eraseText
+- inputText: ${email}
+- tapOn: "Enter password..."
+- eraseText
+- inputText: ${password}
+- hideKeyboard
+- tapOn:
+    text: Login
+    index: 1
+- assertVisible: "Home"

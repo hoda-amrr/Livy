@@ -1,0 +1,36 @@
+appId: com.ginalivy.stg
+name: "Onboarding: Skip onboarding from second page"
+tags:
+  - onboarding
+---
+# Pre-requisite: Fresh install
+
+- retry:
+    maxRetries: 3
+    commands:
+      - launchApp:
+          clearState: true
+
+      # Wait for onboarding
+      - extendedWaitUntil:
+          visible:
+            text: "Real Food, Real Results"
+          timeout: 15000
+
+      # Navigate to Page 2
+      - tapOn:
+          text: "Next"
+      - assertVisible:
+          text: "Trust Your Body"
+
+      # Skip should still be visible on Page 2
+      - assertVisible:
+          text: "Skip"
+      - tapOn:
+          text: "Skip"
+
+      # Verify we reached the Authentication screen
+      - assertVisible:
+          text: "Sign Up"
+      - assertVisible:
+          text: "Login"

@@ -1,0 +1,8 @@
+appId: com.ginalivy.stg
+---
+- runFlow: add_breakfast.yaml
+- runFlow: add_am_snack.yaml
+- runFlow: add_lunch.yaml
+- runFlow: add_pm_snack_1.yaml
+- runFlow: add_pm_snack_2.yaml
+- runFlow: add_dinner.yaml

@@ -1,0 +1,72 @@
+appId: com.ginalivy.stg
+name: "Onboarding: Navigate through all 3 onboarding pages using Next and Get Started"
+tags:
+  - onboarding
+  - smoke
+---
+# Pre-requisite: Fresh install (no prior onboarding completion)
+
+- retry:
+    maxRetries: 3
+    commands:
+      - launchApp:
+          clearState: true
+
+      # Wait for splash screen animation to complete
+      - extendedWaitUntil:
+          visible:
+            text: "Real Food, Real Results"
+          timeout: 15000
+
+      # ---- Page 1: Real Food, Real Results ----
+      - assertVisible:
+          text: "Real Food, Real Results"
+      - assertVisible:
+          text: ".*flexible plan and grocery list.*"
+      - assertVisible:
+          text: "Next"
+      - assertVisible:
+          text: "Skip"
+
+      # Navigate to Page 2
+      - tapOn:
+          text: "Next"
+
+      # ---- Page 2: Trust Your Body ----
+      - assertVisible:
+          text: "Trust Your Body"
+      - assertVisible:
+          text: ".*listen to your hunger.*"
+      - assertVisible:
+          text: "Next"
+      - assertVisible:
+          text: "Back"
+      - assertVisible:
+          text: "Skip"
+
+      # Navigate to Page 3
+      - tapOn:
+          text: "Next"
+
+      # ---- Page 3: Support That Moves You ----
+      - assertVisible:
+          text: "Support That Moves You"
+      - assertVisible:
+          text: ".*Daily check-ins, expert tips.*"
+      - assertVisible:
+          text: "Get Started"
+      - assertVisible:
+          text: "Back"
+      # Skip button should NOT be visible on last page
+      - assertNotVisible:
+          text: "Skip"
+
+      # Complete onboarding
+      - tapOn:
+          text: "Get Started"
+
+      # Verify we reached the Authentication screen (Sign Up / Login tabs)
+      - assertVisible:
+          text: "Sign Up"
+      - assertVisible:
+          text: "Login"

@@ -1,0 +1,28 @@
+appId: com.ginalivy.stg
+env:
+  fluid_type: "Other"
+  fluid_index: "2"
+  fluid_amount: "500"
+  fluid_title: "Redbull"
+---
+- assertVisible: Progress
+- tapOn:
+    text: Add Fluid
+    index: 1
+- assertVisible: "Fluid Intake"
+- tapOn:
+    text: ${fluid_type}
+    index: ${fluid_index}
+- assertVisible: Title of Field
+- tapOn: Enter title here…
+- eraseText: 100
+- inputText: ${fluid_title}
+- scrollUntilVisible:
+    element: "Enter amount…"
+    direction: DOWN
+- tapOn: "Enter amount…"
+- eraseText: 100
+- inputText: ${fluid_amount}
+- tapOn: "Save"
+- assertVisible: ${fluid_title}
+- assertVisible: "${fluid_amount} ML"

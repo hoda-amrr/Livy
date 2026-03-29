@@ -1,0 +1,21 @@
+appId: com.ginalivy.stg
+env:
+  fluid_type: "Alcohol"
+  fluid_index: "2"
+  fluid_amount: "100"
+---
+- assertVisible: Progress
+- tapOn:
+    text: Add Fluid
+    index: 1
+- assertVisible: "Fluid Intake"
+- tapOn:
+    text: ${fluid_type}
+    index: ${fluid_index}
+- assertVisible: Subtract from daily total
+- tapOn: "Enter amount…"
+- eraseText: 100
+- inputText: ${fluid_amount}
+- tapOn: "Save"
+- assertVisible: "${fluid_type}"
+- assertVisible: "-${fluid_amount} ML"

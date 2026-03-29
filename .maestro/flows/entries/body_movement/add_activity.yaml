@@ -1,0 +1,27 @@
+appId: com.ginalivy.stg
+tags:
+  - Add body movement ativity from 'home' screen
+env:
+  activity_type: "Walk"
+  activity_index: 2
+  activity_duration: "30"
+---
+- assertVisible: Home
+- scrollUntilVisible:
+    element:
+      text: Body Movement
+- tapOn: "Body Movement"
+- assertVisible: "Body Movement"
+- tapOn:
+    text: "${activity_type}"
+    index: ${activity_index}
+- scrollUntilVisible:
+    element:
+      text: Enter duration…
+- tapOn: Enter duration…
+- eraseText: 100
+- inputText: "${activity_duration}"
+- tapOn: "Save"
+- runScript: ../../../scripts/get_time.js
+- assertVisible: "${activity_type}"
+- assertVisible: "${activity_duration} MINS | ${output.currentTime}"

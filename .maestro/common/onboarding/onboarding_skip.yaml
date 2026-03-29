@@ -1,0 +1,31 @@
+appId: com.ginalivy.stg
+name: "Onboarding: Skip onboarding from first page"
+tags:
+  - onboarding
+  - smoke
+---
+# Pre-requisite: Fresh install
+
+- retry:
+    maxRetries: 3
+    commands:
+      - launchApp:
+          clearState: true
+
+      # Wait for splash and onboarding to appear
+      - extendedWaitUntil:
+          visible:
+            text: "Real Food, Real Results"
+          timeout: 15000
+
+      # Tap Skip on Page 1
+      - assertVisible:
+          text: "Skip"
+      - tapOn:
+          text: "Skip"
+
+      # Verify we reached the Authentication screen
+      - assertVisible:
+          text: "Sign Up"
+      - assertVisible:
+          text: "Login"

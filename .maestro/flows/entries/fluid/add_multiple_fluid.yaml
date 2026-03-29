@@ -1,0 +1,15 @@
+appId: com.ginalivy.stg
+---
+# emulator -avd Pixel_3a_Android_15
+- runFlow: add_fluid.yaml
+- runFlow: add_alcohol.yaml
+- runFlow: add_other_fluid.yaml
+- tapOn: Back button
+- assertVisible: Home
+# - copyTextFrom:
+#     text: "\\d+%" # Finds any string of digits followed by % (e.g., 10%)
+# - inputText: ${maestro.copiedText}
+# - tapOn: Add Fluid
+# - tapOn: "Enter amount…"
+# - eraseText: 100
+

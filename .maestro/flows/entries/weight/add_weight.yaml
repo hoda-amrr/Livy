@@ -1,0 +1,26 @@
+appId: com.ginalivy.stg
+env:
+  weight: "100"
+---
+- assertVisible: Home
+- scrollUntilVisible:
+    element:
+      text: Weight Check-In
+- tapOn: Weight Check-In
+- assertVisible: Current weight
+- tapOn: Enter weight…
+- inputText: ${weight}
+- copyTextFrom:
+    below: "Current weight"
+- evalScript: ${output.currentWeight = maestro.copiedText}
+- copyTextFrom:
+    text: "([0-9.]+)\\sLBS"
+    index: 0
+- evalScript: ${output.previousWeight = maestro.copiedText}
+- copyTextFrom:
+    text: ".*LBS"
+    index: 2
+- evalScript: ${output.weightChange = maestro.copiedText}
+#- inputText: ${output.previousWeight} + ${output.weightChange}
+# - tapOn: "Save"
+

@@ -1,0 +1,52 @@
+appId: com.ginalivy.stg
+name: "Onboarding: Navigate forward and backward between pages"
+tags:
+  - onboarding
+---
+# Pre-requisite: Fresh install
+
+- retry:
+    maxRetries: 3
+    commands:
+      - launchApp:
+          clearState: true
+
+      # Wait for onboarding
+      - extendedWaitUntil:
+          visible:
+            text: "Real Food, Real Results"
+          timeout: 15000
+
+      # Page 1 -> Page 2
+      - tapOn:
+          text: "Next"
+      - assertVisible:
+          text: "Trust Your Body"
+
+      # Page 2 -> Back to Page 1
+      - tapOn:
+          text: "Back"
+      - assertVisible:
+          text: "Real Food, Real Results"
+
+      # Page 1 -> Page 2 -> Page 3
+      - tapOn:
+          text: "Next"
+      - assertVisible:
+          text: "Trust Your Body"
+      - tapOn:
+          text: "Next"
+      - assertVisible:
+          text: "Support That Moves You"
+
+      # Page 3 -> Back to Page 2
+      - tapOn:
+          text: "Back"
+      - assertVisible:
+          text: "Trust Your Body"
+
+      # Page 2 -> Back to Page 1
+      - tapOn:
+          text: "Back"
+      - assertVisible:
+          text: "Real Food, Real Results"
