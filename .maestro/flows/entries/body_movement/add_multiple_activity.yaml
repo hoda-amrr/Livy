@@ -1,6 +1,7 @@
 appId: com.ginalivy.stg
 ---
 - runFlow: add_activity.yaml
+- runFlow: add_intense_activity.yaml
 - runFlow: add_other_activity.yaml
 - tapOn: Back button
 - assertVisible: Home

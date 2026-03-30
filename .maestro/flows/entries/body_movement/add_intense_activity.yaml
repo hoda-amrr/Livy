@@ -1,0 +1,32 @@
+appId: com.ginalivy.stg
+tags:
+  - Add body movement from 'progress' screen
+  - Intense activity 
+env:
+  activity_type: "Cycle"
+  activity_index: "2"
+  activity_duration: "30"
+---
+- tapOn:
+    text: Add Activity
+    index: 1
+- assertVisible: "Body Movement"
+- tapOn:
+    text: "${activity_type}"
+    index: ${activity_index}
+- scrollUntilVisible:
+    element:
+      text: Enter duration…
+- tapOn:
+    below:
+      text: "Activity Level"
+    above:
+      text: "Duration"
+    point: 90%, 50%
+- tapOn: Enter duration…
+- inputText: "${activity_duration}"
+- tapOn: "Save"
+- runScript: ../../../scripts/get_time.js
+- assertVisible: "${activity_type}"
+- assertVisible: "Intense"
+- assertVisible: "${activity_duration} MINS | ${output.currentTime}"

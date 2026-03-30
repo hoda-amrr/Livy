@@ -1,6 +1,7 @@
 appId: com.ginalivy.stg
 tags:
   - Add body movement from 'progress' screen
+  - Moderate activity 
 env:
   activity_type: "Other"
   activity_index: "2"
@@ -22,10 +23,18 @@ env:
 - scrollUntilVisible:
     element:
       text: Enter duration…
+- back
+- tapOn:
+    below:
+      text: "Activity Level"
+    above:
+      text: "Duration"
+    point: 50%, 50%
 - tapOn: Enter duration…
 - eraseText: 100
 - inputText: "${activity_duration}"
 - tapOn: "Save"
 - runScript: ../../../scripts/get_time.js
 - assertVisible: "${activity_type}"
+- assertVisible: "Moderate"
 - assertVisible: "${activity_duration} MINS | ${output.currentTime}"

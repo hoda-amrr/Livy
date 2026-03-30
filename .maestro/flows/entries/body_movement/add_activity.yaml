@@ -1,6 +1,7 @@
 appId: com.ginalivy.stg
 tags:
   - Add body movement ativity from 'home' screen
+  - Easy activity
 env:
   activity_type: "Walk"
   activity_index: 2
@@ -18,10 +19,16 @@ env:
 - scrollUntilVisible:
     element:
       text: Enter duration…
+- tapOn:
+    below:
+      text: "Activity Level"
+    above:
+      text: "Duration"
+    point: 10%, 50%
 - tapOn: Enter duration…
-- eraseText: 100
 - inputText: "${activity_duration}"
 - tapOn: "Save"
 - runScript: ../../../scripts/get_time.js
 - assertVisible: "${activity_type}"
+- assertVisible: "Easy"
 - assertVisible: "${activity_duration} MINS | ${output.currentTime}"
