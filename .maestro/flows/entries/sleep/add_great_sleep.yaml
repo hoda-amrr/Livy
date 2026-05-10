@@ -1,0 +1,21 @@
+appId: com.ginalivy.stg
+tags:
+  - Great Sleep
+env:
+  quality_score: "Great"
+  quality_index: 2
+  sleep_duration: "9.0"
+---
+- assertVisible: Home
+- scrollUntilVisible:
+    element:
+      text: Sleep Quality
+- tapOn: Sleep Quality
+- assertVisible: Sleep Quality
+- tapOn:
+    text: "${quality_score}"
+    index: ${quality_index}
+- tapOn: Enter duration…
+- inputText: "${sleep_duration}"
+- tapOn: "Save"
+- assertVisible: "Last Night: ${sleep_duration} HRS"

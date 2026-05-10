@@ -1,7 +1,7 @@
 appId: com.ginalivy.stg
 tags:
   - Add body movement from 'progress' screen
-  - Intense activity 
+  - Intense activity
 env:
   activity_type: "Cycle"
   activity_index: "2"

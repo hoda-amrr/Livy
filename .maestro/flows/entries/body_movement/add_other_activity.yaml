@@ -1,7 +1,7 @@
 appId: com.ginalivy.stg
 tags:
   - Add body movement from 'progress' screen
-  - Moderate activity 
+  - Moderate activity
 env:
   activity_type: "Other"
   activity_index: "2"

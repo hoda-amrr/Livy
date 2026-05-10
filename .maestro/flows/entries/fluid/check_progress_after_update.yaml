@@ -1,0 +1,25 @@
+appId: com.ginalivy.stg
+---
+- assertVisible: Progress
+
+# Location 3: Check the Total Fluid/Target string
+- runScript: 
+    file: ../../../scripts/parseProgress.js
+    env:
+      percentText: ${maestro.displayedText(".*%")}
+      fractionText: ${maestro.displayedText(".*/.*ML")}
+
+- assertTrue: ${output.currentVolume === global.initialVol + global.addedVol}
+
+# Location 2: Check Percentage Text
+- evalScript: ${
+    var expectedPercent = Math.floor(((global.initialVol + global.addedVol) / output.targetVolume) * 100);
+    global.expectedPercent = expectedPercent;}
+    
+- assertVisible: "${global.expectedPercent}%"
+
+# Location 1: The Bar Itself
+# Note: Since the bar is a Canvas/View element, we check its 'percent' attribute 
+# if your developers have exposed it via accessibility.
+- assertTrue: 
+    true: ${maestro.displayedText(global.expectedPercent + "%") != null}

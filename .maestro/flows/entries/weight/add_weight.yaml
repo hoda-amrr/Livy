@@ -1,6 +1,6 @@
 appId: com.ginalivy.stg
 env:
-  weight: "100"
+  weight: "170"
 ---
 - assertVisible: Home
 - scrollUntilVisible:
@@ -17,10 +17,10 @@ env:
     text: "([0-9.]+)\\sLBS"
     index: 0
 - evalScript: ${output.previousWeight = maestro.copiedText}
-- copyTextFrom:
-    text: ".*LBS"
-    index: 2
-- evalScript: ${output.weightChange = maestro.copiedText}
-#- inputText: ${output.previousWeight} + ${output.weightChange}
-# - tapOn: "Save"
+- runScript: ../../../scripts/validate_weight_change.js
+- assertVisible: "${output.calculatedExpected} LBS"
+- assertVisible: ${output.comparisonResult}
 
+- tapOn: "Save"
+# - assertVisible: "Weight Change: ${output.calculatedExpected} LBS"
+- assertVisible: "CHECK-IN: ${weight} LBS"

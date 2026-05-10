@@ -1,0 +1,24 @@
+appId: com.ginalivy.stg
+env:
+  fluid_type: "Water"
+  fluid_index: "1"
+  fluid_amount: "250"
+---
+- runFlow: check_default_progress_value.yaml
+
+- assertVisible: Home
+- scrollUntilVisible:
+    element:
+      text: Fluid Intake
+- tapOn: Fluid Intake
+- tapOn:
+    text: ${fluid_type}
+    index: ${fluid_index}
+- tapOn: "Enter amount…"
+- eraseText: 100
+- inputText: ${fluid_amount}
+- tapOn: "Save"
+- assertVisible: "${fluid_type}"
+- assertVisible: "${fluid_amount} ML"
+
+- runFlow: check_progress_after_update.yaml
