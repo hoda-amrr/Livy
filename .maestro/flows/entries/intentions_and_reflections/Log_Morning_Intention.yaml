@@ -1,0 +1,44 @@
+appId: com.ginalivy.stg
+tags:
+  - smoke
+env:
+  Note:       "Hopefully it will be a productive day"
+---
+- launchApp
+# 1. Navigate to Intentions & Reflections from Home
+- scrollUntilVisible:
+    element: "Intentions & Reflections"
+    direction: DOWN
+- tapOn: "Intentions & Reflections"
+
+# 2. Verify navigation to the Intentions & Reflections landing screen
+- assertVisible: "Morning Intentions"
+- assertVisible: "Evening Reflections"
+
+# 3. Start the Morning Intentions flow
+- tapOn: "Set Daily Intentions"
+
+# 4. Handle Feeling/Mood Selection
+- assertVisible: "How Are You Feeling This Morning?"
+- runFlow: ..\intentions_and_reflections\Select_Feeling.yaml
+
+# 5. Enter Daily Goals
+- assertVisible: "What Are Your Goals Today?"
+- runFlow: ../intentions_and_reflections/Add_Goals.yaml
+
+
+# 5. Enter Notes
+- tapOn: "Enter notes here\u2026"
+- inputText: ${Note}
+- hideKeyboard
+
+# 6. Submit the Intentions
+#- assertEnabled: "Submit"
+- tapOn: "Submit"
+
+# 7. Final Assertion: Ensure user is redirected back to Home
+# Based on documentation: "Morning Intentions should be submitted correctly & User directed to Home"
+- assertVisible: "Home" 
+- assertVisible: "Intentions Set: ${output.goalsCount}"
+
+# Optional: Verify the card status has changed from "No intentions set" to "Edit Intentions" or similar

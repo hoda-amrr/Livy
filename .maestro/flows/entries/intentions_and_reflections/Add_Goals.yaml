@@ -1,0 +1,12 @@
+appId: com.ginalivy.stg
+---
+- runScript: ../../../scripts/goals.js
+- repeat:
+    times: ${output.goalsCount}
+    commands:
+      - tapOn: "Enter your goal"
+      - evalScript: "output.currentGoal = output.goals[output.index]"
+      - inputText: ${output.goals[output.index]}
+      - tapOn: "Add Item"
+      - hideKeyboard
+      - evalScript: ${output.index++}
