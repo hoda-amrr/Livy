@@ -3,4 +3,5 @@ appId: com.ginalivy.stg
 - runFlow: fluid/add_multiple_fluid.yaml
 - runFlow: food/log_all_food.yaml
 - runFlow: weight/add_weight.yaml
+- runFlow: sleep/add_great_sleep.yaml
 - runFlow: body_movement/add_multiple_activity.yaml
