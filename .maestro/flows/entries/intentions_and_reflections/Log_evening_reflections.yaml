@@ -1,0 +1,44 @@
+appId: com.ginalivy.stg
+env:
+    Note: "Had a productive but long day. Feeling ready for rest."
+---
+- launchApp
+# 1. Navigate to Intentions & Reflections from Home
+- scrollUntilVisible:
+    element: "Intentions & Reflections"
+    direction: DOWN
+- tapOn: "Intentions & Reflections"
+- assertVisible: "Evening Reflections"
+
+# 2. Open Evening Reflections
+- tapOn: "Reflect on The Day"
+- assertVisible: "How Did You Feel Midday?"
+- assertVisible: "How are you feeling this evening?"
+
+# 3. Select Midday Feeling
+- runFlow: ..\intentions_and_reflections\Select_Feeling.yaml
+
+# 4. Select Evening Feeling
+- runFlow: ..\intentions_and_reflections\Select_Feeling.yaml
+
+# 5. SELECT INTENTIONS MET TODAY
+# This section appears dynamically if goals were set in the morning
+- assertVisible: "Select Intentions Met Today"
+- runFlow: ../intentions_and_reflections/Select_Intentions.yaml
+
+# 6. Add Notes
+- scrollUntilVisible:
+    element: "Enter notes here\u2026"
+    direction: DOWN
+- tapOn: "Enter notes here\u2026"
+- inputText: ${Note}
+- hideKeyboard
+
+# 7. Submit Reflection
+- assertVisible: "Submit"
+- tapOn: "Submit"
+
+# 8. Verification on Home Screen
+- assertVisible: "Feelings updated"
+# Validating the progress
+- assertVisible: "Intentions Met: ${output.goalsCount}/${output.goalsCount}.*" 

@@ -1,0 +1,9 @@
+appId: com.ginalivy.stg
+
+---
+# Step 1: Define the feelings and pick a random one using JavaScript
+- runScript: ../../../scripts/select_feeling.js
+
+- tapOn: "Select One\u2026"
+- tapOn: ${output.selectedFeeling} # Example: Tapping an emoji or label "Happy"
+- tapOn: "Save"

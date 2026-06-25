@@ -1,0 +1,9 @@
+appId: com.ginalivy.stg
+---
+- runScript: ../../../scripts/goals.js
+- repeat:
+    times: ${output.goalsCount}
+    commands:
+      - evalScript: "output.currentGoal = output.goals[output.index]"
+      - doubleTapOn: ${output.goals[output.index]}
+      - evalScript: ${output.index++}
