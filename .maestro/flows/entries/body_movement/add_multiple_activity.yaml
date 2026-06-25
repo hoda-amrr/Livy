@@ -1,7 +1,10 @@
 appId: com.ginalivy.stg
 ---
 - runFlow: add_activity.yaml
+- runFlow: validate_progress_bar_percentage.yaml
 - runFlow: add_intense_activity.yaml
+- runFlow: validate_progress_bar_percentage.yaml
 - runFlow: add_other_activity.yaml
+- runFlow: validate_progress_bar_percentage.yaml
 - tapOn: Back button
 - assertVisible: Home

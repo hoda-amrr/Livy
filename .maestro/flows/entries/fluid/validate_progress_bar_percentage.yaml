@@ -1,0 +1,27 @@
+appId: com.ginalivy.stg
+---
+- assertVisible: Progress
+# 1. Extract the Fraction (e.g., "250/3000ML")
+# We search for any text containing a slash between numbers
+- copyTextFrom:
+    text: ".*\\d+/\\d+.*"
+- evalScript: ${output.fluidFraction = maestro.copiedText}
+
+# 2. Extract the Percentage (e.g., "8%")
+# We search for text that ends with a '%' sign
+- copyTextFrom:
+    text: ".*\\d+%"
+- evalScript: ${output.uiPercentage = maestro.copiedText}
+
+# 3. Execute the external logic file
+- runScript: ../../../scripts/progress_bar.js
+
+# 4. Final Validation
+- assertTrue: ${output.isCorrect}
+
+# 4. Final Assertion
+- assertTrue: ${output.isCorrect}
+# - tapOn: Back button
+# - tapOn: Fluid Intake
+# - tapOn: Enter amount…
+# - inputText: "actual: ${output.actualValue}%, expected: ${output.expectedValue}%"

@@ -1,0 +1,33 @@
+appId: com.livymethod.app
+---
+- assertVisible: Progress
+# 1. Capture the Percentage Indicator (e.g., "50%")
+- copyTextFrom:
+    text: ".*\\d+%"
+- evalScript: ${output.uiPercentage = maestro.copiedText}
+
+# 2. Capture the Goal text block containing the slash and MINS (e.g., "/30 MINS")
+- copyTextFrom:
+    text: "/\\d+\\s*MINS"
+- evalScript: ${output.movementGoal = maestro.copiedText}
+
+# 3. Capture the Current Value text block (e.g., an isolated number text element)
+# Senior Hack: We look for a standalone number string that matches our current tracking digits
+- copyTextFrom:
+    text: "^\\d+$"
+- evalScript: ${output.movementCurrent = maestro.copiedText}
+
+# 4. Execute your external JavaScript logic validation file
+- runScript: ../../../scripts/movement_progress_bar_logic.js
+
+# 5. Final Test Case Pass/Fail Assertion
+- assertTrue: ${output.isCorrect}
+
+# - tapOn:
+#     text: Add Activity
+#     index: 1
+# - scrollUntilVisible:
+#     element:
+#       text: Enter notes here…
+# - tapOn: Enter notes here…
+# - inputText: "actual: ${output.actualValue}%, expected: ${output.expectedValue}%"
