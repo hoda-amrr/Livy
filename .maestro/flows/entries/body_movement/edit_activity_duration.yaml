@@ -1,0 +1,31 @@
+appId: com.ginalivy.stg
+env:
+  activity_type: "Walk"
+  activity_index: 2
+  activity_duration: "50"
+---
+- assertVisible: Home
+- scrollUntilVisible:
+    element:
+      text: Body Movement
+- tapOn: "Body Movement"
+- assertVisible: "Body Movement"
+- tapOn: Progress
+- tapOn: ${activity_type}
+
+- assertVisible: Edit or Delete Entry
+- tapOn: Edit
+- assertVisible: "Body Movement"
+
+- scrollUntilVisible:
+    element:
+      text: MINS
+- tapOn: MINS
+- eraseText: 100
+- inputText: ${activity_duration}
+
+- tapOn: "Save"
+
+- runScript: ../../../scripts/get_time.js
+- assertVisible:
+    text: ".*${activity_duration} MINS.*"

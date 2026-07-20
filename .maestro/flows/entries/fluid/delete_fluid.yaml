@@ -1,0 +1,10 @@
+appId: com.ginalivy.stg
+env:
+  fluid_type: "Coffee"
+---
+- assertVisible: Progress
+- tapOn: ${fluid_type}
+
+- assertVisible: Edit or Delete Entry
+- tapOn: Delete
+- assertNotVisible: ${fluid_type}

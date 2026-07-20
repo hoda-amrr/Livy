@@ -1,0 +1,27 @@
+appId: com.ginalivy.stg
+env:
+  activity_type: "Run"
+  activity_intensity: "Intense"
+
+  activity_index: 1
+  activity_duration: "50"
+---
+- assertVisible: Progress
+- tapOn: ${activity_type}
+
+- assertVisible: Edit or Delete Entry
+- tapOn: Edit
+- assertVisible: "Body Movement"
+
+- scrollUntilVisible:
+    element:
+      text: Notes
+- tapOn:
+    below:
+      text: "Activity Level"
+    above:
+      text: "Duration"
+    point: 90%, 50%
+- tapOn: "Save"
+
+- assertVisible: ${activity_intensity}

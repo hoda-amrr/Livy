@@ -1,0 +1,29 @@
+appId: com.ginalivy.stg
+env:
+  fluid_target: "3000"
+---
+- assertVisible: Progress
+- assertVisible: Set Your Daily Fluid Target
+- assertVisible: Stay on track by setting how much you aim to drink each day.
+
+- tapOn: Set Target
+- assertVisible: Set Your Daily Fluid Target
+
+- tapOn: OZ
+- eraseText: 100
+- inputText: ${fluid_target}
+- tapOn: Save Target
+
+- evalScript: ${output.expectedTarget = fluid_target}
+
+- extendedWaitUntil:
+    visible:
+      text: ".*\\d+/\\d+.*"
+    timeout: 8000
+
+- copyTextFrom:
+    text: ".*\\d+/\\d+.*"
+- evalScript: ${output.fluidTarget = maestro.copiedText}
+
+- runScript: ../../../scripts/validate_fluid_target.js
+- assertTrue: ${output.isTargetCorrect}

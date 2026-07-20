@@ -1,0 +1,21 @@
+appId: com.ginalivy.stg
+env:
+  activity_type: "Walk"
+  activity_type_new: "Run"
+  activity_index: 1
+  activity_duration: "50"
+---
+- assertVisible: Progress
+- tapOn: ${activity_type}
+
+- assertVisible: Edit or Delete Entry
+- tapOn: Edit
+- assertVisible: "Body Movement"
+
+- tapOn:
+    text: ${activity_type_new}
+    index: ${activity_index}
+
+- tapOn: "Save"
+
+- assertVisible: ${activity_type_new}

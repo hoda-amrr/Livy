@@ -1,4 +1,4 @@
-appId: com.livymethod.app
+appId: com.ginalivy.stg
 ---
 - assertVisible: Progress
 # 1. Capture the Percentage Indicator (e.g., "50%")
@@ -22,7 +22,6 @@ appId: com.livymethod.app
 
 # 5. Final Test Case Pass/Fail Assertion
 - assertTrue: ${output.isCorrect}
-
 # - tapOn:
 #     text: Add Activity
 #     index: 1

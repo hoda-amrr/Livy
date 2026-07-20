@@ -1,0 +1,21 @@
+appId: com.ginalivy.stg
+env:
+  fluid_type: "Water"
+  fluid_type_new: "Coffee"
+  fluid_index: "2"
+  fluid_amount: "500"
+---
+- assertVisible: Progress
+
+- tapOn: ${fluid_type}
+
+- assertVisible: Edit or Delete Entry
+- tapOn: Edit
+- assertVisible: Fluid Intake
+
+- tapOn:
+    text: ${fluid_type_new}
+    index: 2
+- tapOn: "Save"
+- assertVisible: ${fluid_type_new}
+

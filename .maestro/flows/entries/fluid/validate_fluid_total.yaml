@@ -1,0 +1,19 @@
+appId: com.ginalivy.stg
+---
+- assertVisible: Progress
+
+# ── Capture progress bar fraction e.g. "350/1000 OZ" ───────
+- copyTextFrom:
+    text: ".*\\d+/\\d+.*OZ.*"
+- evalScript: ${output.fluidFraction = maestro.copiedText}
+
+- tapOn: Back button
+- tapOn: Fluid Intake
+- tapOn: Enter amount…
+- inputText: "${output.fluidFraction}"
+
+# ── Run validation ──────────────────────────────────────────
+- runScript: ../../../scripts/accumulate_fluids.js
+
+# ── Assert ──────────────────────────────────────────────────
+- assertTrue: ${output.isValid}

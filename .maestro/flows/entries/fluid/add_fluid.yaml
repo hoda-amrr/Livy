@@ -1,8 +1,4 @@
 appId: com.ginalivy.stg
-env:
-  fluid_type: "Water"
-  fluid_index: "1"
-  fluid_amount: "250"
 ---
 - assertVisible: Home
 - scrollUntilVisible:
@@ -15,6 +11,8 @@ env:
 - tapOn: "Enter amount…"
 - eraseText: 100
 - inputText: ${fluid_amount}
+
+
 - tapOn: "Save"
 - assertVisible: "${fluid_type}"
-- assertVisible: "${fluid_amount} ML"
+- assertVisible: "${fluid_amount} OZ"

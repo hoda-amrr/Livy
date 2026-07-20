@@ -1,8 +1,4 @@
 appId: com.ginalivy.stg
-env:
-  fluid_type: "Alcohol"
-  fluid_index: "2"
-  fluid_amount: "100"
 ---
 - assertVisible: Progress
 - tapOn:
@@ -18,4 +14,4 @@ env:
 - inputText: ${fluid_amount}
 - tapOn: "Save"
 - assertVisible: "${fluid_type}"
-- assertVisible: "-${fluid_amount} ML"
+- assertVisible: "-${fluid_amount} OZ"

@@ -1,0 +1,10 @@
+appId: com.ginalivy.stg
+env:
+  activity_type: "Run"
+---
+- assertVisible: Progress
+- tapOn: ${activity_type}
+
+- assertVisible: Edit or Delete Entry
+- tapOn: Delete
+- assertNotVisible: ${activity_type}

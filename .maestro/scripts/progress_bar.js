@@ -2,31 +2,35 @@ function validateProgressPercentage() {
     const fraction = output.fluidFraction; 
     const percentageText = output.uiPercentage;
 
-    // Use regex to extract numbers specifically
-    const parts = fraction.match(/(\d+)\/(\d+)/);
+    // Clean UI percentage (removes % and extracts pure numbers)
+    const uiVal = parseInt(percentageText.replace(/[^\d]/g, ''), 10);
+
+    // Split the fraction text by the literal slash character '/'
+    const parts = fraction.split('/');
     
-    // Clean UI percentage (removes % and converts to number)
-    const uiVal = parseInt(percentageText.replace(/[^\d]/g, ''));
+    if (parts.length === 2) {
+        // Strip out commas, units (OZ/ML), and spaces from both numbers
+        const consumedStr = parts[0].replace(/[^\d]/g, '');
+        const goalStr = parts[1].replace(/[^\d]/g, '');
 
-    if (parts) {
-        const consumed = parseInt(parts[1]);
-        const goal = parseInt(parts[2]);
+        const consumed = parseInt(consumedStr, 10);
+        const goal = parseInt(goalStr, 10);
         
-        // Calculation: (250 / 3000) * 100 = 8.33...
-        // We use Math.floor based on the app's behavior (8.33 -> 8)
-        const expected = Math.ceil((consumed / goal) * 100);
-        
-        output.expectedValue = expected; 
-        output.actualValue = uiVal;
-
-        // Save results to the Maestro global 'output' object
-        output.isCorrect = (expected === uiVal);
-        output.calcDebug = `Consumed: ${consumed}, Goal: ${goal}, Expected: ${expected}%, Actual: ${uiVal}%`;
-    } else {
-        output.isCorrect = false;
-        output.calcDebug = `Parsing Error: Could not find numbers in ${fraction}`;
+        if (goal > 0) {
+            // Verified: Enforce rounding up to match application design
+            // (250 / 3000) * 100 = 8.333... -> Math.ceil yields exactly 9
+            const expected = Math.ceil((consumed / goal) * 100); 
+            
+            output.expectedValue = expected; 
+            output.actualValue = uiVal;
+            output.isCorrect = (expected === uiVal);
+            output.calcDebug = `Consumed: ${consumed}, Goal: ${goal}, Expected: ${expected}%, Actual: ${uiVal}%`;
+            return;
+        }
     }
+    
+    output.isCorrect = false;
+    output.calcDebug = `Parsing Error: Could not process numbers from fraction: "${fraction}"`;
 }
 
-// Execute the function
 validateProgressPercentage();

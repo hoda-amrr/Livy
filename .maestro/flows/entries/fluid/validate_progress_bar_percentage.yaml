@@ -7,21 +7,23 @@ appId: com.ginalivy.stg
     text: ".*\\d+/\\d+.*"
 - evalScript: ${output.fluidFraction = maestro.copiedText}
 
+
 # 2. Extract the Percentage (e.g., "8%")
 # We search for text that ends with a '%' sign
 - copyTextFrom:
-    text: ".*\\d+%"
+      text: "^\\d+%$"
+      below: "Today's Fluid Log"
 - evalScript: ${output.uiPercentage = maestro.copiedText}
+
 
 # 3. Execute the external logic file
 - runScript: ../../../scripts/progress_bar.js
 
-# 4. Final Validation
-- assertTrue: ${output.isCorrect}
-
-# 4. Final Assertion
+# # 4. Final Validation
 - assertTrue: ${output.isCorrect}
 # - tapOn: Back button
 # - tapOn: Fluid Intake
 # - tapOn: Enter amount…
 # - inputText: "actual: ${output.actualValue}%, expected: ${output.expectedValue}%"
+
+

@@ -1,9 +1,4 @@
 appId: com.ginalivy.stg
-env:
-  fluid_type: "Other"
-  fluid_index: "2"
-  fluid_amount: "500"
-  fluid_title: "Redbull"
 ---
 - assertVisible: Progress
 - tapOn:
@@ -13,8 +8,12 @@ env:
 - tapOn:
     text: ${fluid_type}
     index: ${fluid_index}
-- assertVisible: Title of Field
+- assertVisible: "Title of Fluid"
 - tapOn: Enter title here…
+- runFlow:
+    commands:
+      - hideKeyboard
+    optional: true
 - eraseText: 100
 - inputText: ${fluid_title}
 - scrollUntilVisible:
@@ -25,4 +24,5 @@ env:
 - inputText: ${fluid_amount}
 - tapOn: "Save"
 - assertVisible: ${fluid_title}
-- assertVisible: "${fluid_amount} ML"
+- assertVisible: "${fluid_amount} OZ"
+

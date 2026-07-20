@@ -1,0 +1,27 @@
+appId: com.ginalivy.stg
+env:
+  fluid_type: "Water"
+  fluid_index: "2"
+  fluid_amount: "500"
+---
+- assertVisible: Home
+- scrollUntilVisible:
+    element:
+      text: Fluid Intake
+- tapOn: Fluid Intake
+- assertVisible: Fluid Intake
+- tapOn: Progress
+- tapOn:
+    text: ${fluid_type}
+    index: ${fluid_index}
+
+- assertVisible: Edit or Delete Entry
+- tapOn: Edit
+- assertVisible: Fluid Intake
+
+- tapOn: OZ
+- eraseText: 100
+- inputText: ${fluid_amount}
+
+- tapOn: "Save"
+- assertVisible: "${fluid_amount} OZ"
