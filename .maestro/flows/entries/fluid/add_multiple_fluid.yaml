@@ -1,9 +1,10 @@
 appId: com.ginalivy.stg
 ---
-# emulator -avd Pixel_3a_Android_15
-# emulator -avd Pixel_4_API_35
+# Initialize variables
 - runScript: 
     file: ../../../../helper/fluidVars.js
+
+# Copy Day # from home screen and calcualte week
 - assertVisible: Home
 - copyTextFrom:
     text: "Day \\d+"
@@ -12,8 +13,8 @@ appId: com.ginalivy.stg
 - runScript:
     file: ../../../scripts/getWeek.js 
 
-
-# Add Fluid 1 - and validate percentage displayed on progress bar
+# ------------------------------------------------------------------------
+# Add Fluid 1 - validate percentage displayed on progress bar - Check weekly table refelection 
 - runFlow:
     file: add_fluid.yaml
     env:
@@ -23,17 +24,19 @@ appId: com.ginalivy.stg
 
 # Accumulate Fluid 1
 - runScript:
-    file: ../../../scripts/accumulate_fluids.js
+    file: ../../../scripts/accumulate_tracker.js
     env:
       ENTRY_TYPE: "REGULAR"
       FLUID_AMOUNT: ${output.fluidEntries.fluidOne.FLUID_AMOUNT}
+      TRACKER_DOMAIN: "FLUID"
+      UNIT_SUFFIX: "OZ"
 
 - runScript: ../../../scripts/get_time.js
 
 - runFlow: validate_progress_bar_percentage.yaml
 # - runFlow: validate_fluid_total.yaml
 - runFlow:
-    file: weekly_table.yaml
+    file: fluid_weekly_table.yaml
     env: 
         program_week: ${output.program.targetTab}
         current_day: ${output.currentDay}
@@ -42,7 +45,7 @@ appId: com.ginalivy.stg
         current_time: ${output.currentTime}
         expected_total: ${output.formattedTotalIntake}
 #------------------------------------------------------------------------
-# Add Fluid 2: Alcohol - and validate percentage displayed on progress bar
+# Add Fluid 2: Alcohol - validate percentage displayed on progress bar - Check weekly table refelection 
 - runFlow: 
     file: add_alcohol.yaml
     env: 
@@ -51,17 +54,20 @@ appId: com.ginalivy.stg
       fluid_amount: ${output.fluidEntries.fluidTwo.FLUID_AMOUNT}
 
 - runScript:
-    file: ../../../scripts/accumulate_fluids.js
+    file: ../../../scripts/accumulate_tracker.js
     env:
       ENTRY_TYPE: "ALCOHOL"
       FLUID_AMOUNT: ${output.fluidEntries.fluidTwo.FLUID_AMOUNT}
+      TRACKER_DOMAIN: "FLUID"
+      UNIT_SUFFIX: "OZ"
+
 - runFlow: validate_progress_bar_percentage.yaml
 # - runFlow: validate_fluid_total.yaml
 
 - runScript: ../../../scripts/get_time.js
 
 - runFlow:
-    file: weekly_table.yaml
+    file: fluid_weekly_table.yaml
     env: 
         program_week: ${output.program.targetTab}
         current_day: ${output.currentDay}
@@ -70,7 +76,7 @@ appId: com.ginalivy.stg
         current_time: ${output.currentTime}
         expected_total: ${output.formattedTotalIntake}
 #------------------------------------------------------------------------
-# Add Fluid 3: Other - and validate percentage displayed on progress bar
+# Add Fluid 3: Other - validate percentage displayed on progress bar - Check weekly table refelection 
 - runFlow: 
     file: add_other_fluid.yaml
     env: 
@@ -80,17 +86,20 @@ appId: com.ginalivy.stg
       fluid_title: ${output.fluidEntries.fluidThree.FLUID_TITLE}
 
 - runScript:
-    file: ../../../scripts/accumulate_fluids.js
+    file: ../../../scripts/accumulate_tracker.js
     env:
       ENTRY_TYPE: "REGULAR"
       FLUID_AMOUNT: ${output.fluidEntries.fluidThree.FLUID_AMOUNT}
+      TRACKER_DOMAIN: "FLUID"
+      UNIT_SUFFIX: "OZ"
+
 - runFlow: validate_progress_bar_percentage.yaml
 # - runFlow: validate_fluid_total.yaml
 
 - runScript: ../../../scripts/get_time.js
 
 - runFlow:
-    file: weekly_table.yaml
+    file: fluid_weekly_table.yaml
     env: 
         program_week: ${output.program.targetTab}
         current_day: ${output.currentDay}
