@@ -1,21 +1,29 @@
 appId: com.ginalivy.stg
 ---
-- assertVisible: "Progress"
+- assertVisible: Meal's Insights
+- assertVisible: View All Meal Data
 
+- tapOn: View All Meal Data
 - assertVisible: Table
-- tapOn: Table
 
-- assertVisible: All Fluid Data
+
+- tapOn: All Meal Data
 - assertVisible: Weekly
 
 - assertVisible: ${program_week} 
 - assertVisible: ${current_day}
 - assertVisible: 
-        text: ${fluid_type}
+        text: Breakfast
         below: ${current_day}
-- assertVisible:
-        text: ${current_time}
-        below: ${fluid_type}
+
+- assertVisible: 
+        text: Meal Eaten
+        below: Breakfast
+
+- assertVisible: 
+        text: 9%
+        below: Daily Total
+
 
 - assertVisible: 
     text: "${fluid_amount} OZ"
