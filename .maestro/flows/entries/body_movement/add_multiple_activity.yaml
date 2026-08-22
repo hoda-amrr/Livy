@@ -1,10 +1,101 @@
 appId: com.ginalivy.stg
 ---
-- runFlow: add_activity.yaml
-- runFlow: validate_progress_bar_percentage.yaml
-- runFlow: add_intense_activity.yaml
-- runFlow: validate_progress_bar_percentage.yaml
-- runFlow: add_other_activity.yaml
-- runFlow: validate_progress_bar_percentage.yaml
-- tapOn: Back button
+# Initialize variables
+- runScript: 
+    file: ../../../../helper/activitiesVars.js
+
+# Copy Day # from home screen and calcualte week
 - assertVisible: Home
+- copyTextFrom:
+    text: "Day \\d+"
+- evalScript: ${output.currentDay = maestro.copiedText}
+- runScript:
+    file: ../../../scripts/getWeek.js 
+
+# ------------------------------------------------------------------------
+# Add Activity 1 - validate percentage displayed on progress bar - Check weekly table refelection 
+- runFlow: 
+    file: add_activity.yaml
+    env:
+        activity_type: ${output.activitiesEntries.activityOne.ACTIVITY_TYPE}
+        activity_index: ${output.activitiesEntries.activityOne.ACTIVITY_INDEX}
+        activity_duration: ${output.activitiesEntries.activityOne.ACTIVITY_DURATION}
+
+# Accumulate Activity 1
+- runScript:
+    file: ../../../scripts/accumulate_tracker.js
+    env:
+      TRACKER_DOMAIN: "MOVEMENT"
+      AMOUNT: ${output.activitiesEntries.activityOne.ACTIVITY_DURATION}
+      UNIT_SUFFIX: "MINS"
+
+- runFlow: validate_progress_bar_percentage.yaml
+
+- runFlow:
+    file: activity_weekly_table.yaml
+    env: 
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        activity_type: ${output.activitiesEntries.activityOne.ACTIVITY_TYPE}
+        activity_duration: ${output.activitiesEntries.activityOne.ACTIVITY_DURATION}
+        activity_intensity: ${output.activitiesEntries.activityOne.ACTIVITY_INTENSITY}
+        expected_total: ${output.formattedTotalMovement}
+
+
+# ------------------------------------------------------------------------
+# Add Activity 2 - validate percentage displayed on progress bar - Check weekly table refelection 
+- runFlow: 
+    file: add_intense_activity.yaml
+    env:
+        activity_type: ${output.activitiesEntries.activityTwo.ACTIVITY_TYPE}
+        activity_index: ${output.activitiesEntries.activityTwo.ACTIVITY_INDEX}
+        activity_duration: ${output.activitiesEntries.activityTwo.ACTIVITY_DURATION}
+
+# Accumulate Activity 2
+- runScript:
+    file: ../../../scripts/accumulate_tracker.js
+    env:
+      TRACKER_DOMAIN: "MOVEMENT"
+      AMOUNT: ${output.activitiesEntries.activityTwo.ACTIVITY_DURATION}
+      UNIT_SUFFIX: "MINS"
+
+- runFlow: validate_progress_bar_percentage.yaml
+
+- runFlow:
+    file: activity_weekly_table.yaml
+    env: 
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        activity_type: ${output.activitiesEntries.activityTwo.ACTIVITY_TYPE}
+        activity_duration: ${output.activitiesEntries.activityTwo.ACTIVITY_DURATION}
+        activity_intensity: ${output.activitiesEntries.activityTwo.ACTIVITY_INTENSITY}
+        expected_total: ${output.formattedTotalMovement}
+# ------------------------------------------------------------------------
+# Add Activity 3 - validate percentage displayed on progress bar - Check weekly table refelection 
+- runFlow: 
+    file: add_other_activity.yaml
+    env:
+        activity_type: ${output.activitiesEntries.activityThree.ACTIVITY_TYPE}
+        activity_index: ${output.activitiesEntries.activityThree.ACTIVITY_INDEX}
+        activity_duration: ${output.activitiesEntries.activityThree.ACTIVITY_DURATION}
+        activity_title: ${output.activitiesEntries.activityThree.ACTIVITY_TITLE}
+
+# Accumulate Activity 3
+- runScript:
+    file: ../../../scripts/accumulate_tracker.js
+    env:
+      TRACKER_DOMAIN: "MOVEMENT"
+      AMOUNT: ${output.activitiesEntries.activityThree.ACTIVITY_DURATION}
+      UNIT_SUFFIX: "MINS"
+
+- runFlow: validate_progress_bar_percentage.yaml
+
+- runFlow:
+    file: activity_weekly_table.yaml
+    env: 
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        activity_type: ${output.activitiesEntries.activityThree.ACTIVITY_TITLE}
+        activity_duration: ${output.activitiesEntries.activityThree.ACTIVITY_DURATION}
+        activity_intensity: ${output.activitiesEntries.activityThree.ACTIVITY_INTENSITY}
+        expected_total: ${output.formattedTotalMovement}

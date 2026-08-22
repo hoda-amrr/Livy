@@ -1,0 +1,33 @@
+appId: com.ginalivy.stg
+---
+- assertVisible: "Progress"
+
+- assertVisible: Table
+- tapOn: Table
+
+- assertVisible: "All Movement Data"
+- assertVisible: Weekly
+
+- assertVisible: ${program_week} 
+- assertVisible: ${current_day}
+- assertVisible: 
+        text: ${activity_type}
+        below: ${current_day}
+- assertVisible: 
+        text: ${activity_intensity}
+        below: ${activity_type}
+
+- assertVisible: 
+    text: "${activity_duration} MINS"
+    below: ${current_day}
+    rightOf: ${activity_type}
+
+- assertVisible:
+    text: ${expected_total}
+    below: ${current_day}
+
+- tapOn: "Back button"
+
+
+
+

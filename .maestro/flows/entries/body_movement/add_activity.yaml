@@ -2,10 +2,6 @@ appId: com.ginalivy.stg
 tags:
   - Add body movement ativity from 'home' screen
   - Easy activity
-env:
-  activity_type: "Walk"
-  activity_index: 2
-  activity_duration: "30"
 ---
 - assertVisible: Home
 - scrollUntilVisible:
