@@ -1,31 +1,23 @@
 appId: com.ginalivy.stg
 ---
-- assertVisible: Meal's Insights
-- assertVisible: View All Meal Data
+- assertVisible: "Progress"
 
-- tapOn: View All Meal Data
 - assertVisible: Table
+- tapOn: Table
 
-
-- tapOn: All Meal Data
+- assertVisible: All Fluid Data
 - assertVisible: Weekly
 
-- assertVisible: ${program_week} 
+- assertVisible: ${program_week}
 - assertVisible: ${current_day}
-- assertVisible: 
-        text: Breakfast
+- assertVisible:
+        text: ${fluid_type}
         below: ${current_day}
+- assertVisible:
+        text: ${current_time}
+        below: ${fluid_type}
 
-- assertVisible: 
-        text: Meal Eaten
-        below: Breakfast
-
-- assertVisible: 
-        text: 9%
-        below: Daily Total
-
-
-- assertVisible: 
+- assertVisible:
     text: "${fluid_amount} OZ"
     below: ${current_day}
     rightOf: ${current_time}
@@ -35,7 +27,6 @@ appId: com.ginalivy.stg
     below: ${current_day}
 
 - tapOn: "Back button"
-
 
 
 
