@@ -1,0 +1,15 @@
+appId: com.ginalivy.stg
+---
+- assertVisible: "Home"
+- scrollUntilVisible:
+    element: "Progress"
+- tapOn: "Progress"
+- assertVisible: "Meal's Insights"
+- assertVisible: "View All Meal Data"
+- tapOn: "View All Meal Data"
+
+
+
+
+
+

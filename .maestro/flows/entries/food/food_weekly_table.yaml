@@ -1,0 +1,23 @@
+appId: com.ginalivy.stg
+---
+- runFlow: go_to_table.yaml
+
+- assertVisible: Weekly
+
+- assertVisible: ${program_week}
+- assertVisible: ${current_day}
+- assertVisible:
+        text: ${meal_type}
+        below: ${current_day}
+
+- assertVisible:
+        text: Meal Eaten
+        below: ${meal_type}
+
+- assertVisible:
+    text: ${expected_total}
+    below: ${current_day}
+
+- tapOn: "Back button"
+- tapOn: "Back button"
+
