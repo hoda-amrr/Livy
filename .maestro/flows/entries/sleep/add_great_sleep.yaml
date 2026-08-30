@@ -7,6 +7,12 @@ env:
   sleep_duration: "9.0"
 ---
 - assertVisible: Home
+- copyTextFrom:
+    text: "Day \\d+"
+- evalScript: ${output.currentDay = maestro.copiedText}
+- runScript:
+    file: ../../../scripts/getWeek.js
+
 - scrollUntilVisible:
     element:
       text: Sleep Quality
@@ -19,3 +25,11 @@ env:
 - inputText: "${sleep_duration}"
 - tapOn: "Save"
 - assertVisible: "Last Night: ${sleep_duration} HRS"
+
+- runFlow:
+    file: sleep_weekly_table.yaml
+    env:
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        quality_score: "${quality_score}"
+        sleep_duration: "${sleep_duration}"

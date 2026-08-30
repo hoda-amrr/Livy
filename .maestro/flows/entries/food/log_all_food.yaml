@@ -1,8 +1,115 @@
 appId: com.ginalivy.stg
 ---
+# Initialize variables
+- runScript:
+    file: ../../../../helper/foodVars.js
+
+# Copy Day # from home screen and calculate week
+- assertVisible: Home
+- copyTextFrom:
+    text: "Day \\d+"
+- evalScript: ${output.currentDay = maestro.copiedText}
+- runScript:
+    file: ../../../scripts/getWeek.js
+
+# ------------------------------------------------------------------------
+# Breakfast - 1 item - validate weekly table reflection
 - runFlow: add_breakfast.yaml
+
+- runScript:
+    file: ../../../scripts/accumulate_food_percentage.js
+    env:
+      ITEM_COUNT: ${output.foodEntries.breakfast.ITEM_COUNT}
+
+- runFlow:
+    file: food_weekly_table.yaml
+    env:
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        meal_type: ${output.foodEntries.breakfast.MEAL_NAME}
+        expected_total: ${output.formattedTotalFood}
+
+# ------------------------------------------------------------------------
+# AM Snack - 1 item - validate weekly table reflection
 - runFlow: add_am_snack.yaml
+
+- runScript:
+    file: ../../../scripts/accumulate_food_percentage.js
+    env:
+      ITEM_COUNT: ${output.foodEntries.amSnack.ITEM_COUNT}
+
+- runFlow:
+    file: food_weekly_table.yaml
+    env:
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        meal_type: ${output.foodEntries.amSnack.MEAL_NAME}
+        expected_total: ${output.formattedTotalFood}
+
+# ------------------------------------------------------------------------
+# Lunch - 4 items - validate weekly table reflection
 - runFlow: add_lunch.yaml
+
+- runScript:
+    file: ../../../scripts/accumulate_food_percentage.js
+    env:
+      ITEM_COUNT: ${output.foodEntries.lunch.ITEM_COUNT}
+
+- runFlow:
+    file: food_weekly_table.yaml
+    env:
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        meal_type: ${output.foodEntries.lunch.MEAL_NAME}
+        expected_total: ${output.formattedTotalFood}
+
+# ------------------------------------------------------------------------
+# PM Snack 1 - 1 item - validate weekly table reflection
 - runFlow: add_pm_snack_1.yaml
+
+- runScript:
+    file: ../../../scripts/accumulate_food_percentage.js
+    env:
+      ITEM_COUNT: ${output.foodEntries.pmSnack1.ITEM_COUNT}
+
+- runFlow:
+    file: food_weekly_table.yaml
+    env:
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        meal_type: ${output.foodEntries.pmSnack1.MEAL_NAME}
+        expected_total: ${output.formattedTotalFood}
+
+# ------------------------------------------------------------------------
+# PM Snack 2 - 1 item - validate weekly table reflection
 - runFlow: add_pm_snack_2.yaml
+
+- runScript:
+    file: ../../../scripts/accumulate_food_percentage.js
+    env:
+      ITEM_COUNT: ${output.foodEntries.pmSnack2.ITEM_COUNT}
+
+- runFlow:
+    file: food_weekly_table.yaml
+    env:
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        meal_type: ${output.foodEntries.pmSnack2.MEAL_NAME}
+        expected_total: ${output.formattedTotalFood}
+
+# ------------------------------------------------------------------------
+# Dinner - 4 items - validate weekly table reflection
 - runFlow: add_dinner.yaml
+
+- runScript:
+    file: ../../../scripts/accumulate_food_percentage.js
+    env:
+      ITEM_COUNT: ${output.foodEntries.dinner.ITEM_COUNT}
+
+- runFlow:
+    file: food_weekly_table.yaml
+    env:
+        program_week: ${output.program.targetTab}
+        current_day: ${output.currentDay}
+        meal_type: ${output.foodEntries.dinner.MEAL_NAME}
+        expected_total: ${output.formattedTotalFood}

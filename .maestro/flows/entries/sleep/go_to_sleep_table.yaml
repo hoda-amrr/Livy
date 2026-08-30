@@ -1,0 +1,9 @@
+appId: com.ginalivy.stg
+---
+- assertVisible: "Home"
+- scrollUntilVisible:
+    element: "Sleep Quality"
+- tapOn: "Sleep Quality"
+- assertVisible: "Sleep Quality"
+- tapOn: "Table"
+- assertVisible: "All Sleep Data"

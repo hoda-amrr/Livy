@@ -1,0 +1,15 @@
+appId: com.ginalivy.stg
+---
+- runFlow: go_to_sleep_table.yaml
+- assertVisible: Weekly
+
+- assertVisible: ${program_week}
+- assertVisible: ${current_day}
+- assertVisible:
+        text: ${quality_score}
+        below: ${current_day}
+
+- assertVisible:
+    text: "${sleep_duration} HR"
+    below: ${current_day}
+    rightOf: ${quality_score}

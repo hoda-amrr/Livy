@@ -1,6 +1,6 @@
 appId: com.ginalivy.stg
 ---
-- runFlow: go_to_table.yaml
+- runFlow: go_to_food_table.yaml
 
 - assertVisible: Weekly
 
